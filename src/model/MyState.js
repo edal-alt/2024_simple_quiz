@@ -14,7 +14,7 @@ class MyState {
         this.my_score = this.my_score +1;
     }
 
-    zeroScore(value) {
+    zeroScore() {
         setScore(0);
    }
 
