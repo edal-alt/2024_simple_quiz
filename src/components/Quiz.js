@@ -1,71 +1,69 @@
 import React from 'react';
 import quizPageStyle from '../QuizPageStyle';
-
-import my_state from './my_state';
-
-import  my_questions from '../model/basic_questions.json';
-
+import my_questions from '../model/basic_questions.json';
+import {
+  calculateScore,
+  countAnswered,
+  buildScore,
+} from '../controllers/scoreController';
 
 class Quiz extends React.Component {
+  state = {
+    answers: {},
+    result: null,
+  };
 
-    state = {
-        score: 0,
-        count: 0
-    };
-    
-    incrementScore = () => {
-        this.setState({
-            score: this.state.score + 1
-        });
-        this.setState({
-            count: this.state.count + 1
-        });
-        alert("You are correct!"); // could be executed before the setStates are done!
-    };
+  handleAnswer = (questionId, answerText) => {
+    this.setState(function (prev) {
+      const next = Object.assign({}, prev.answers);
+      next[questionId] = answerText;
+      return { answers: next };
+    });
+  };
 
-    dontIncrementScore = () => {
-       this.setState({
-            count: this.state.count + 1
-        });
-        alert("Sorry - not correct");
-    };
+  handleSubmit = () => {
+    const score = calculateScore(my_questions, this.state.answers);
+    const total = countAnswered(this.state.answers);
+    const message = buildScore(score, total);
+    this.setState({ result: message });
+    alert(message);
+  };
 
-    handleSubmit = () => {
-        my_state.my_score = this.state.score;
-        my_state.my_count = this.state.count;
-        
-        alert("Total score: " + this.state.score + "/" + this.state.count);
-    }
-    
-    render() {
-        return(
-           <div style={quizPageStyle}>
-            <h1>My Questions</h1>
-                {my_questions.map((quest) => (
-                <div id="outer-div"> 
-                    <h2>{quest["question"]}</h2>
-                        {quest["answers"].map((ans) => (
-                            <div id="mid-div">
-                                <label>
-                                <input  
-                                        type = "radio"
-                                        name = { quest["id"] }
-                                        key = { quest["id"] }
-                                        onClick = { ans["isCorrect"] ? this.incrementScore : this.dontIncrementScore }
-                                        value = { ans["isCorrect"] } /> 
-                                    { ans["answer"] }
-                                </label> 
-                                <br />
-                            </div>
-                        ))}
-                    
-                </div>
-                ))}
-                 <br />
-                <button onClick={this.handleSubmit} >Done</button>
-        </div>
-        );
-    }
+  render() {
+    const self = this;
+    return (
+      <div style={quizPageStyle}>
+        <h1>My Questions</h1>
+        {my_questions.map(function (quest) {
+          return (
+            <div id="outer-div" key={quest.id}>
+              <h2>{quest.question}</h2>
+              {quest.answers.map(function (ans) {
+                return (
+                  <div id="mid-div" key={ans.answer}>
+                    <label>
+                      <input
+                        type="radio"
+                        name={quest.id}
+                        onChange={function () {
+                          self.handleAnswer(quest.id, ans.answer);
+                        }}
+                      />
+                      {ans.answer}
+                    </label>
+                    <br />
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+        <br />
+        <button onClick={this.handleSubmit}>Done</button>
+        {this.state.result && <p>{this.state.result}</p>}
+      </div>
+    );
+  }
 }
 
 export default Quiz;
