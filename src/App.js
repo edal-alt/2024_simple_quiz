@@ -9,14 +9,14 @@ function App() {
     <BrowserRouter>
       <div className="App">
         <nav style={{ padding: '10px', background: '#282c34', color: 'white' }}>
-          <Link to="/" style={{ color: 'white', marginRight: '20px' }}>Introduction</Link>
-          <Link to="/quiz" style={{ color: 'white' }}>Quiz</Link>
+          <Link to="/" style={{ color: 'white', marginRight: '20px' }}>Quiz</Link>
+          <Link to="/quiz" style={{ color: 'white' }}>Introduction</Link>
         </nav>
 
         <header className="App-header">
           <Routes>
-            <Route path="/" element={<IntroductionPage />} />
-            <Route path="/quiz" element={<Quiz />} />
+            <Route path="/" element={<Quiz />} />
+            <Route path="/quiz" element={<IntroductionPage />} />
           </Routes>
         </header>
       </div>
