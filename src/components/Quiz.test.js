@@ -10,7 +10,7 @@ test('renders the quiz questions and Done button', function () {
     </MemoryRouter>
   );
 
-  expect(screen.getByText(/My Questions/i)).toBeInTheDocument();
+  expect(screen.getByText(/Question Quiz/i)).toBeInTheDocument();
   expect(screen.getByText(/What is the capital of Connecticut/i)).toBeInTheDocument();
   expect(screen.getByText(/Done/i)).toBeInTheDocument();
 });

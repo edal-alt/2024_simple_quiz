@@ -1,71 +1,55 @@
-# Getting Started with Create React App
+# Quiz Question Lab
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Requirements
+- npm
+- node.js
 
-## Available Scripts
+## Background information
 
-In the project directory, you can run:
+The lab is a version of the quiz application. All I did was make soem adjustments and some corrections to the React component and into a 'controller' folder, so the business logic can be tested. 
 
-### `npm start`
+Changes that were made: 
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+-Refactored scoring into controller
+- Add unit tests for the controller 
+- Add functional test for the Quiz
+- Style the app w 'App.css'
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How to run
 
-### `npm test`
+npm install
+npm start
+open 'http://localhost:3000'
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## How to run the tests
 
-### `npm run build`
+Unit tests:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+    CI=true npm test -- --testPathPattern=scoreController
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Functional tests:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+    CI=true npm test -- --testPathPattern=Quiz.test
 
-### `npm run eject`
+All tests once:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+    CI=true npm test -- --watchAll=false
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+    src/
+      controllers/
+        scoreController.js
+        scoreController.test.js
+      components/
+        Quiz.js
+        Quiz.test.js
+        AboutPage.jsx
+      model/
+        basic_questions.json
+      App.js
+      App.css
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-"# 2024_simple_quiz" 
+## Expected outcome
+Unit tests:           10 passed
+Functional tests:     2 passed

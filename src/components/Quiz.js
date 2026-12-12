@@ -33,7 +33,7 @@ class Quiz extends React.Component {
     const self = this;
     return (
       <div style={quizPageStyle}>
-        <h1>My Questions</h1>
+        <h1>Question Quiz</h1>
         {my_questions.map(function (quest) {
           return (
             <div id="outer-div" key={quest.id}>
